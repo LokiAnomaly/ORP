@@ -205,7 +205,7 @@ System notices:
 
 # **10. Repository**
 
-[https://github.com/GeneralSergal/ORP](https://github.com/GeneralSergal/ORP)
+[https://github.com/LokiAnomaly/ORP](https://github.com/LokiAnomaly/ORP)
 
 <p align="center"><strong>Signal > Narrative</strong></p>
 
