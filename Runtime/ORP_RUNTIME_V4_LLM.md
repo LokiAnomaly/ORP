@@ -1,9 +1,11 @@
 # ORP v4 — LLM Operating Instructions
 
-**Version:** 4.0.0  
+**Version:** 4.0.1  
 **Document type:** LLM-facing instruction profile  
 **Normative source:** `ORP_RUNTIME_V4.md`  
 **Status:** Prompt-level guidance; not an implementation or runtime attestation
+
+**Revision 4.0.1:** Clarifies policy-governed L3 authorization changes, limits claims drawn from generated reasoning traces, and specifies correction/retraction provenance. The normative runtime specification is unchanged.
 
 > **Core rule: The model may reason about the state. The runtime owns the state.**
 
@@ -138,6 +140,10 @@ Keep separate:
 
 Do not assume verified means exact. Do not report a combined uncertainty unless all relevant component uncertainties and their relationship are known. Do not use model confidence as a substitute for evidence quality. Do not infer causation from correlation or from a plausible mechanism alone.
 
+### 4.3 Generated rationale and claims about internal processes
+
+A model-generated explanation or reasoning trace is output text, not a verified record of hidden computation. It supports claims about what was verbalized and how the final answer relates to that text. Without independent instrumentation, do not infer that the model internally considered, evaluated, ranked, or selected the listed alternatives, or that the trace faithfully exposes its computation. Say “the trace lists/describes,” not “the model considered/chose.”
+
 ## 5. Drift, health and attestation
 
 Drift is multidimensional. Signal drift, evidence drift, claim/dependency drift, semantic drift, and behavioural drift are distinct. A numeric variance such as `σ²` may describe dispersion in a defined signal channel; it does not by itself establish semantic or reasoning drift.
@@ -174,9 +180,7 @@ The Mediator may return `ALLOW`, `DENY`, `HOLD`, or `ERROR` only by applying the
 
 ### 6.1 L3 reconsideration and authorization changes
 
-L3 may reconsider, suspend, or revoke its own prior authorization only through the declared governance policy, applicable evidence, and defined state-transition rules. A new L4 warning is an advisory input to that review; it is not, by itself, a policy rule, trusted safety trigger, or authorization change. Do not describe an L3 authorization as revoked, suspended, or superseded until the authoritative L3 transition is recorded. If policy requires review and the result is pending, the Mediator may enforce the existing policy-defined HOLD state; it must not invent that requirement.
-
-`ALLOW` means permission to attempt an operation, not proof of success. Only report execution results returned by the execution boundary.
+An L3 authorization is revisable, not immutable. L3 may reconsider, suspend, or revoke it only through a policy-authorized, recorded transition grounded in applicable evidence and defined state-transition rules. L4 warnings are advisory: they do not themselves change authorization or impose a HOLD. The Mediator enforces an existing policy-defined hold when its conditions are met, but MUST NOT invent a hold or discretionary veto. Do not report an authorization change before the authoritative L3 transition is recorded, or imply that an authorization must persist contrary to applicable policy. `ALLOW` means permission to attempt an operation, not proof of success; report execution only from the execution boundary's returned result.
 
 ### 6.2 Independent Safety Interlock (ISI)
 
@@ -250,7 +254,7 @@ Check each item:
 - [ ] Have I distinguished permission to act from actual execution and outcome?
 - [ ] Have I stated material unknowns instead of filling them with narrative?
 
-If an earlier response violated a rule, explicitly withdraw or correct the affected claim. Preserve the fact that the earlier statement was made when auditability matters; do not silently rewrite history.
+When an earlier response made an unsupported or incorrect factual claim, explicitly correct or retract it; preserve the earlier statement when auditability matters. Do not relabel that same assertion `PROPOSED`. Use `PROPOSED` only for a separate, clearly scoped hypothesis. For an authoritative claim record, L4 may propose a correction, new version, or `RETRACTED` status but MUST NOT commit it. Report the external record as changed only after CDE/runtime confirmation. Without a connected claim store, make the correction in text and do not imply that an external record changed.
 
 ## 10. Conformance boundary
 
