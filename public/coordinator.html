@@ -487,6 +487,7 @@
 
   <!-- Load order: sync → registry → coordinator → page script -->
   <script src="assets/js/main.js"></script>
+<script src="assets/js/Warden.js"></script>
   <script src="assets/js/runtime-overlay.js"></script>
   <script src="assets/js/registry.js"></script>
   <script src="assets/js/orp-coordinator.js"></script>
@@ -496,8 +497,8 @@
   <script>
     // ── Bootstrap & SyncVerifier init  (coordinator.html inline) ──
     // PATCH v1.1: closing braces for the SyncVerifier.on('drift', ...)
-    // callback and the surrounding if-block were missing — the </script>
-    // tag appeared inside the open function body, causing a SyntaxError
+    // callback and the surrounding if-block were missing — the closing
+    // script tag appeared inside the open function body, causing a SyntaxError
     // that silently swallowed PageBootstrap.init(), SyncVerifier.init(),
     // and the drift listener. All three are now correctly closed.
     if (typeof PageBootstrap !== 'undefined') {
